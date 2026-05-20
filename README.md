@@ -14,13 +14,30 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
 - **Smart Expense Tracking**: Keep your travel budget in check with an integrated expense tracker and real-time currency conversion.
 - **Interactive Dashboard**: Browse through your past explorations and saved itineraries.
 
+## ⚡ Performance & Optimization
+
+At Vagabond AI, speed is a feature. We follow the **Bolt Philosophy**:
+- **Parallel AI Execution**: Independent AI service calls (itinerary generation and destination visualization) are executed in parallel using `Promise.all`, reducing perceived latency by up to 50%.
+- **Efficient Data Handling**: Large datasets and complex UI components are optimized with React memoization (`useMemo`, `React.memo`) where appropriate.
+- **Minimalist Runtime**: Built with Vite and native ESM to ensure lightning-fast cold starts and HMR.
+
 ## 🛠️ Tech Stack
 
-- **Frontend**: [React](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Frontend**: [React 19](https://react.dev/) + [Vite 6](https://vitejs.dev/)
 - **AI Intelligence**: [Google Gemini API](https://ai.google.dev/gemini-api) (`gemini-3-flash-preview` and `gemini-2.5-flash-image`)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Data Visualization**: [Recharts](https://recharts.org/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Language**: [TypeScript 5.8](https://www.typescriptlang.org/)
+
+## 📂 Project Structure
+
+```
+/components    # React UI components (PlanCreator, ExpenseTracker, etc.)
+/services      # External service integrations (Gemini AI, Exchange Rates)
+/types.ts      # TypeScript interface definitions
+App.tsx        # Main application layout and routing logic
+index.html     # Application entry point
+```
 
 ## 🚀 Local Development
 
@@ -52,7 +69,7 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
    ```bash
    npm run dev
    ```
-   The app will be available at `http://localhost:5173`.
+   The app will be available at `http://localhost:3000`.
 
 ## 🔑 Obtaining a Gemini API Key
 
