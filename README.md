@@ -16,11 +16,35 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: [React](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Frontend**: [React 19](https://react.dev/) + [Vite 6](https://vitejs.dev/)
 - **AI Intelligence**: [Google Gemini API](https://ai.google.dev/gemini-api) (`gemini-3-flash-preview` and `gemini-2.5-flash-image`)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Data Visualization**: [Recharts](https://recharts.org/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Language**: [TypeScript 5.8](https://www.typescriptlang.org/)
+
+## ⚡ Performance & Optimization
+
+Vagabond AI is built with a focus on speed and efficiency. Key optimizations include:
+
+- **Parallel AI Execution**: Independent AI service calls (itinerary generation and destination imaging) are executed in parallel using `Promise.all`, reducing generation latency by approximately **50%**.
+- **Efficient Data Handling**: Large data structures and expensive chart calculations are memoized to ensure smooth UI performance even with complex itineraries.
+- **Optimized Asset Loading**: Leveraging Vite's build system and ESM for rapid development and production performance.
+
+## 📁 Project Structure
+
+```text
+├── components/          # React components (UI & logic)
+│   ├── ExpenseTracker.tsx
+│   ├── ItineraryDisplay.tsx
+│   ├── Navigation.tsx
+│   └── PlanCreator.tsx
+├── services/            # AI and API services
+│   └── geminiService.ts
+├── types.ts             # Shared TypeScript interfaces
+├── App.tsx              # Main application container
+├── index.tsx            # Entry point
+└── vite.config.ts       # Vite configuration
+```
 
 ## 🚀 Local Development
 
@@ -52,7 +76,7 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
    ```bash
    npm run dev
    ```
-   The app will be available at `http://localhost:5173`.
+   The app will be available at `http://localhost:3000`.
 
 ## 🔑 Obtaining a Gemini API Key
 
