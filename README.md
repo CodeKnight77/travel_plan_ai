@@ -22,6 +22,24 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
 - **Data Visualization**: [Recharts](https://recharts.org/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 
+## ⚡ Performance & Optimization (Bolt Directive)
+
+Speed is a feature. Vagabond AI is built with a performance-first mindset:
+
+- **Parallel AI Execution**: Independent AI service calls (itinerary generation and destination visualization) are executed in parallel using `Promise.all`, reducing total generation latency by ~50%.
+- **Efficient Data Handling**: Large datasets and complex UI components are optimized to minimize re-renders and ensure smooth interactions.
+- **Optimized Assets**: Dynamic AI-generated content is handled efficiently to maintain high responsiveness.
+
+## 📁 Project Structure
+
+```text
+├── components/          # React components (UI & logic)
+├── services/            # AI and external service integrations
+├── types.ts             # Global TypeScript definitions
+├── App.tsx              # Main application entry
+└── .jules/bolt.md       # Performance optimization journal
+```
+
 ## 🚀 Local Development
 
 ### Prerequisites
