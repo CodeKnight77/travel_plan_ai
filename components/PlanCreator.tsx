@@ -32,15 +32,20 @@ export const PlanCreator: React.FC<PlanCreatorProps> = ({ onPlanGenerated }) => 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    console.time('Itinerary Generation');
     try {
-      const plan = await generateItinerary(
-        formData.origin,
-        formData.destination,
-        formData.duration,
-        formData.budget,
-        formData.preferences
-      );
-      const imageUrl = await generateDestinationImage(formData.destination);
+      // Execute independent AI calls in parallel to reduce total latency
+      const [plan, imageUrl] = await Promise.all([
+        generateItinerary(
+          formData.origin,
+          formData.destination,
+          formData.duration,
+          formData.budget,
+          formData.preferences
+        ),
+        generateDestinationImage(formData.destination)
+      ]);
+
       onPlanGenerated({ 
         ...plan, 
         imageUrl, 
@@ -48,8 +53,10 @@ export const PlanCreator: React.FC<PlanCreatorProps> = ({ onPlanGenerated }) => 
         startDate: formData.startDate 
       });
     } catch (err) {
+      console.error("Itinerary generation error:", err);
       alert("Failed to generate itinerary. Please try again.");
     } finally {
+      console.timeEnd('Itinerary Generation');
       setLoading(false);
     }
   };
