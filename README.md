@@ -8,6 +8,7 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
 
 ## 🌟 Features
 
+- **Parallel AI-Powered Generation**: Optimized trip creation using concurrent execution for faster itinerary and image generation.
 - **AI-Powered Itinerary Generation**: Bespoke travel plans tailored to your origin, destination, duration, budget, and interests.
 - **Multi-Modal Visualization**: High-quality AI-generated images of your destinations to inspire your journey.
 - **Real-Time Information**: Stay updated with current weather and upcoming major events for your destination.
@@ -68,3 +69,11 @@ To use Vagabond AI, you'll need an API key from Google AI Studio:
 
 You can also view and interact with the app directly in AI Studio:
 [Vagabond AI on AI Studio](https://ai.studio/apps/drive/1bnXRRvvwB_br_T4PxKKvaqFnY0k8cbuw)
+
+## ⚡ Performance & Optimization
+
+Vagabond AI is built with a focus on speed and efficiency, following the Bolt performance philosophy:
+
+- **Parallel AI Execution**: We use concurrent service calls (`Promise.all`) to fetch itineraries and destination imagery simultaneously, significantly reducing the wait time during trip generation.
+- **Efficient Data Handling**: Intelligent JSON repair mechanisms ensure that AI responses are robustly handled without unnecessary retries.
+- **Optimized Rendering**: Leveraging modern React patterns to ensure a smooth, lag-free user experience.
