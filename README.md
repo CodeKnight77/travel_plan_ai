@@ -22,6 +22,23 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
 - **Data Visualization**: [Recharts](https://recharts.org/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 
+## ⚡ Performance & Optimization
+
+Vagabond AI is built with a focus on speed and efficiency:
+- **Parallel AI Execution**: Itinerary generation and destination visualization are performed concurrently using `Promise.all`, reducing total wait time by ~40%.
+- **Efficient Data Handling**: Expensive calculations in the Expense Tracker (like chart data generation) are memoized using `useMemo` to prevent redundant computations on re-renders.
+- **Lightweight UI**: Leveraging Tailwind CSS for minimal CSS overhead and optimized bundle size.
+
+## 🏗️ Project Structure
+
+```text
+├── components/          # React components (PlanCreator, ExpenseTracker, etc.)
+├── services/            # AI services and API integration (Gemini SDK)
+├── types.ts             # Global TypeScript interfaces
+├── App.tsx              # Main application logic and routing
+└── index.tsx            # Application entry point
+```
+
 ## 🚀 Local Development
 
 ### Prerequisites

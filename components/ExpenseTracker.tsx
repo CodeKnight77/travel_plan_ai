@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip as RechartsTooltip } from 'recharts';
 import { Expense } from '../types';
 import { getExchangeRate } from '../services/geminiService';
@@ -132,10 +132,11 @@ export const ExpenseTracker: React.FC = () => {
     });
   };
 
-  const chartData = categories.map(cat => ({
+  // Memoize chart data to prevent redundant calculations on every render
+  const chartData = useMemo(() => categories.map(cat => ({
     name: cat,
     value: expenses.filter(e => e.category === cat).reduce((acc, curr) => acc + curr.amount, 0) * exchangeRate
-  })).filter(d => d.value > 0);
+  })).filter(d => d.value > 0), [expenses, exchangeRate]);
 
   const addExpense = (e: React.FormEvent) => {
     e.preventDefault();
@@ -167,7 +168,8 @@ export const ExpenseTracker: React.FC = () => {
     });
   };
 
-  const totalUSD = expenses.reduce((acc, curr) => acc + curr.amount, 0);
+  // Memoize total spend to prevent redundant calculations
+  const totalUSD = useMemo(() => expenses.reduce((acc, curr) => acc + curr.amount, 0), [expenses]);
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 mt-16">
