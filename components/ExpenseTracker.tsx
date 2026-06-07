@@ -132,10 +132,10 @@ export const ExpenseTracker: React.FC = () => {
     });
   };
 
-  const chartData = categories.map(cat => ({
+  const chartData = React.useMemo(() => categories.map(cat => ({
     name: cat,
     value: expenses.filter(e => e.category === cat).reduce((acc, curr) => acc + curr.amount, 0) * exchangeRate
-  })).filter(d => d.value > 0);
+  })).filter(d => d.value > 0), [expenses, exchangeRate]);
 
   const addExpense = (e: React.FormEvent) => {
     e.preventDefault();
@@ -167,7 +167,7 @@ export const ExpenseTracker: React.FC = () => {
     });
   };
 
-  const totalUSD = expenses.reduce((acc, curr) => acc + curr.amount, 0);
+  const totalUSD = React.useMemo(() => expenses.reduce((acc, curr) => acc + curr.amount, 0), [expenses]);
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 mt-16">
