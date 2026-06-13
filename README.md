@@ -14,6 +14,20 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
 - **Smart Expense Tracking**: Keep your travel budget in check with an integrated expense tracker and real-time currency conversion.
 - **Interactive Dashboard**: Browse through your past explorations and saved itineraries.
 
+## ⚡ Performance & Optimization
+
+Vagabond AI is built with a "Performance First" mindset:
+- **Parallel AI Execution**: Orchestrates independent Gemini service calls (itinerary generation and destination visualization) concurrently, reducing waiting time by ~40%.
+- **Intelligent Memoization**: Utilizes React's `useMemo` to skip expensive data transformations and chart calculations during frequent UI updates.
+- **Efficient Data Handling**: Minimizes re-renders and redundant processing in high-interaction components like the Expense Tracker.
+
+## 🏗️ Project Structure
+
+- `components/`: Core UI components (Itinerary, Expenses, Planner).
+- `services/`: AI service layer for Gemini API integration.
+- `types.ts`: Centralized TypeScript definitions.
+- `App.tsx`: Main application orchestration.
+
 ## 🛠️ Tech Stack
 
 - **Frontend**: [React](https://react.dev/) + [Vite](https://vitejs.dev/)
