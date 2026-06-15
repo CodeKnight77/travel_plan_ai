@@ -64,6 +64,31 @@ To use Vagabond AI, you'll need an API key from Google AI Studio:
 4. Click **"Create API key in new project"**.
 5. Copy the generated key and add it to your `.env.local` file.
 
+## ⚡ Performance & Optimization
+
+Vagabond AI is built with a focus on speed and efficiency:
+
+- **Parallel AI Execution**: Independent asynchronous service calls (itinerary generation and destination visualization) are parallelized to minimize total wait time.
+- **Efficient Data Handling**: Expensive calculations and data transformations are memoized using React's `useMemo` to prevent redundant processing during re-renders.
+- **Static Optimization**: Component-level constants are defined outside the render cycle to avoid unnecessary re-initialization.
+
+## 🏗️ Project Structure
+
+```text
+├── components/          # React components (UI & Logic)
+├── services/            # AI and external API services
+├── types.ts             # TypeScript interface definitions
+├── App.tsx              # Main application entry point
+├── index.tsx            # React DOM mounting
+└── vite.config.ts       # Vite configuration & environment mapping
+```
+
+## 🧠 Bolt Philosophy
+
+- **Speed is a feature**: Every millisecond saved improves the user experience.
+- **Measure first, optimize second**: Focus on real bottlenecks.
+- **Maintainability**: Don't sacrifice code readability for micro-optimizations.
+
 ## 🌐 View in AI Studio
 
 You can also view and interact with the app directly in AI Studio:
