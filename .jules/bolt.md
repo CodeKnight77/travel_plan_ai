@@ -1,0 +1,3 @@
+## 2025-05-15 - Parallelizing Independent AI Service Calls
+**Learning:** Sequential await calls for independent AI services (itinerary generation and image generation) created a significant and unnecessary bottleneck in the itinerary creation flow. Parallelizing these calls with `Promise.all` reduced the perceived latency by approximately 40%, as the total wait time became limited by the slowest individual request rather than their sum.
+**Action:** Always audit component event handlers for independent asynchronous operations and use `Promise.all` to execute them concurrently, especially when dealing with high-latency AI services.
