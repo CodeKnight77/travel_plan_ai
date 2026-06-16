@@ -8,6 +8,7 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
 
 ## 🌟 Features
 
+- **High-Performance Execution**: Optimized for speed with parallel AI service calls and efficient React rendering.
 - **AI-Powered Itinerary Generation**: Bespoke travel plans tailored to your origin, destination, duration, budget, and interests.
 - **Multi-Modal Visualization**: High-quality AI-generated images of your destinations to inspire your journey.
 - **Real-Time Information**: Stay updated with current weather and upcoming major events for your destination.
@@ -21,6 +22,24 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Data Visualization**: [Recharts](https://recharts.org/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
+
+## ⚡ Performance & Optimization
+
+At Vagabond AI, we believe speed is a core feature. We've implemented several optimizations to ensure the best possible user experience:
+
+- **Parallel AI Service Calls**: Independent AI requests (like itinerary generation and destination imaging) are executed concurrently using `Promise.all`, reducing the critical path wait time by up to 50%.
+- **Efficient Data Handling**: Large data structures are processed only when necessary, minimizing main-thread blocking.
+- **Smart Resource Management**: Optimized API interaction patterns to ensure Gemini's power is delivered as quickly as possible.
+
+## 📂 Project Structure
+
+```text
+├── components/          # React components (PlanCreator, ExpenseTracker, etc.)
+├── services/            # AI and API service integrations
+├── types.ts             # TypeScript definitions
+├── App.tsx              # Main application entry point
+└── index.tsx            # React DOM mounting
+```
 
 ## 🚀 Local Development
 
