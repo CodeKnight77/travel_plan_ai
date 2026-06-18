@@ -68,3 +68,26 @@ To use Vagabond AI, you'll need an API key from Google AI Studio:
 
 You can also view and interact with the app directly in AI Studio:
 [Vagabond AI on AI Studio](https://ai.studio/apps/drive/1bnXRRvvwB_br_T4PxKKvaqFnY0k8cbuw)
+
+## ⚡ Performance & Optimization
+
+Vagabond AI is built with a "Performance First" philosophy. Every millisecond counts toward a better user experience.
+
+- **Parallel AI Execution**: Independent AI service calls (e.g., itinerary generation and destination visualization) are executed in parallel using `Promise.all` to minimize total latency.
+- **Efficient Data Handling**: Large AI responses are handled with robust JSON repair logic to ensure stability even under token constraints.
+- **Optimized UI Components**: Leveraging React's concurrent features and efficient re-rendering patterns.
+
+## 📂 Project Structure
+
+```text
+├── components/          # Reusable UI components
+│   ├── ExpenseTracker   # Budgeting & visualization
+│   ├── ItineraryDisplay # Travel plan rendering
+│   ├── Navigation       # App routing & branding
+│   └── PlanCreator      # AI generation interface
+├── services/            # Core business logic & AI integration
+│   └── geminiService.ts # Google Gemini API orchestration
+├── types.ts             # TypeScript interfaces & enums
+├── App.tsx              # Main application shell
+└── index.tsx            # Application entry point
+```
