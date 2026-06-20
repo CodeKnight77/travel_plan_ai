@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip as RechartsTooltip } from 'recharts';
 import { Expense } from '../types';
 import { getExchangeRate } from '../services/geminiService';
@@ -132,10 +132,17 @@ export const ExpenseTracker: React.FC = () => {
     });
   };
 
-  const chartData = categories.map(cat => ({
-    name: cat,
-    value: expenses.filter(e => e.category === cat).reduce((acc, curr) => acc + curr.amount, 0) * exchangeRate
-  })).filter(d => d.value > 0);
+  /**
+   * BOLT OPTIMIZATION: Memoize expensive calculations.
+   * By using useMemo, we prevent chartData from being recalculated on every re-render
+   * (e.g., when the user types in the description field), improving UI responsiveness.
+   */
+  const chartData = useMemo(() => {
+    return categories.map(cat => ({
+      name: cat,
+      value: expenses.filter(e => e.category === cat).reduce((acc, curr) => acc + curr.amount, 0) * exchangeRate
+    })).filter(d => d.value > 0);
+  }, [expenses, exchangeRate]);
 
   const addExpense = (e: React.FormEvent) => {
     e.preventDefault();
@@ -167,7 +174,13 @@ export const ExpenseTracker: React.FC = () => {
     });
   };
 
-  const totalUSD = expenses.reduce((acc, curr) => acc + curr.amount, 0);
+  /**
+   * BOLT OPTIMIZATION: Memoize total calculation.
+   * Prevents recalculating the total sum on unrelated state changes.
+   */
+  const totalUSD = useMemo(() => {
+    return expenses.reduce((acc, curr) => acc + curr.amount, 0);
+  }, [expenses]);
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 mt-16">
