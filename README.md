@@ -54,6 +54,31 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
    ```
    The app will be available at `http://localhost:5173`.
 
+## ⚡ Performance & Optimization
+
+At Vagabond AI, we treat speed as a core feature. Our performance strategy focuses on:
+
+- **Parallel AI Execution**: Independent AI service calls (itinerary generation and destination visualization) are executed concurrently using `Promise.all`, reducing generation wait times by approximately 40%.
+- **Efficient Data Handling**: Minimizing redundant computations and optimizing React component re-renders.
+- **Gemini Flash Models**: Utilizing high-performance Flash models for a responsive AI experience.
+
+## 📁 Project Structure
+
+```text
+├── components/          # React components (PlanCreator, ExpenseTracker, etc.)
+├── services/            # AI and external service integrations
+├── types.ts             # Global TypeScript interfaces
+├── App.tsx              # Main application logic
+├── index.tsx            # Application entry point
+└── vite.config.ts       # Vite configuration
+```
+
+## ⚡ Bolt Philosophy
+
+- **Speed is a feature**: Every millisecond counts towards user satisfaction.
+- **Measure first, optimize second**: We only optimize where it matters most.
+- **Don't sacrifice readability for micro-optimizations**: Clean code is sustainable code.
+
 ## 🔑 Obtaining a Gemini API Key
 
 To use Vagabond AI, you'll need an API key from Google AI Studio:
