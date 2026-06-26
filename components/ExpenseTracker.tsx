@@ -49,6 +49,9 @@ const AIRPORT_MAP: Record<string, string> = {
 const REVERSE_AIRLINE_MAP = Object.fromEntries(Object.entries(AIRLINE_MAP).map(([k, v]) => [v.toLowerCase(), k]));
 const REVERSE_AIRPORT_MAP = Object.fromEntries(Object.entries(AIRPORT_MAP).map(([k, v]) => [v.toLowerCase(), k]));
 
+const EXPENSE_CATEGORIES = ['Flights', 'Accommodation', 'Food', 'Transport', 'Activities', 'Other'];
+const CATEGORY_COLORS = ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b'];
+
 const getAlternateInfo = (value: string | undefined, map: Record<string, string>, reverseMap: Record<string, string>) => {
   if (!value) return null;
   const upperVal = value.toUpperCase();
@@ -110,9 +113,6 @@ export const ExpenseTracker: React.FC = () => {
     arrivalAirport: ''
   });
 
-  const categories = ['Flights', 'Accommodation', 'Food', 'Transport', 'Activities', 'Other'];
-  const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b'];
-
   const selectedCurrencySymbol = CURRENCIES.find(c => c.code === displayCurrency)?.symbol || '$';
 
   useEffect(() => {
@@ -132,10 +132,18 @@ export const ExpenseTracker: React.FC = () => {
     });
   };
 
-  const chartData = categories.map(cat => ({
-    name: cat,
-    value: expenses.filter(e => e.category === cat).reduce((acc, curr) => acc + curr.amount, 0) * exchangeRate
-  })).filter(d => d.value > 0);
+  // Performance Optimization: Memoize chart data and total to prevent redundant
+  // calculations on every re-render unless expenses or exchangeRate change.
+  const chartData = React.useMemo(() => {
+    return EXPENSE_CATEGORIES.map(cat => ({
+      name: cat,
+      value: expenses.filter(e => e.category === cat).reduce((acc, curr) => acc + curr.amount, 0) * exchangeRate
+    })).filter(d => d.value > 0);
+  }, [expenses, exchangeRate]);
+
+  const totalUSD = React.useMemo(() => {
+    return expenses.reduce((acc, curr) => acc + curr.amount, 0);
+  }, [expenses]);
 
   const addExpense = (e: React.FormEvent) => {
     e.preventDefault();
@@ -166,8 +174,6 @@ export const ExpenseTracker: React.FC = () => {
       arrivalAirport: ''
     });
   };
-
-  const totalUSD = expenses.reduce((acc, curr) => acc + curr.amount, 0);
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 mt-16">
@@ -207,7 +213,7 @@ export const ExpenseTracker: React.FC = () => {
                     value={newExp.category}
                     onChange={e => setNewExp({...newExp, category: e.target.value})}
                   >
-                    {categories.map(c => <option key={c} value={c}>{c}</option>)}
+                    {EXPENSE_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
                 <div>
@@ -399,7 +405,7 @@ export const ExpenseTracker: React.FC = () => {
                   {chartData.map((entry, index) => (
                     <Cell 
                       key={`cell-${index}`} 
-                      fill={colors[index % colors.length]}
+                      fill={CATEGORY_COLORS[index % CATEGORY_COLORS.length]}
                       className="hover:opacity-80 transition-opacity cursor-pointer outline-none" 
                     />
                   ))}
