@@ -33,14 +33,21 @@ export const PlanCreator: React.FC<PlanCreatorProps> = ({ onPlanGenerated }) => 
     e.preventDefault();
     setLoading(true);
     try {
-      const plan = await generateItinerary(
-        formData.origin,
-        formData.destination,
-        formData.duration,
-        formData.budget,
-        formData.preferences
-      );
-      const imageUrl = await generateDestinationImage(formData.destination);
+      console.time('AI Plan Generation');
+      // Performance Optimization: Parallelize independent AI calls to reduce total wait time.
+      // This reduces total latency from (T1 + T2) to max(T1, T2).
+      const [plan, imageUrl] = await Promise.all([
+        generateItinerary(
+          formData.origin,
+          formData.destination,
+          formData.duration,
+          formData.budget,
+          formData.preferences
+        ),
+        generateDestinationImage(formData.destination)
+      ]);
+      console.timeEnd('AI Plan Generation');
+
       onPlanGenerated({ 
         ...plan, 
         imageUrl, 
