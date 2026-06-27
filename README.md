@@ -8,9 +8,9 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
 
 ## 🌟 Features
 
-- **AI-Powered Itinerary Generation**: Bespoke travel plans tailored to your origin, destination, duration, budget, and interests.
-- **Multi-Modal Visualization**: High-quality AI-generated images of your destinations to inspire your journey.
-- **Real-Time Information**: Stay updated with current weather and upcoming major events for your destination.
+- **AI-Powered Itinerary Generation**: Bespoke travel plans tailored to your origin, destination, duration, budget, and interests using `gemini-3-flash-preview`.
+- **Multi-Modal Visualization**: High-quality AI-generated images of your destinations using `gemini-2.5-flash-image`.
+- **Real-Time Information**: Stay updated with current weather and upcoming major events for your destination via Google Search grounding.
 - **Smart Expense Tracking**: Keep your travel budget in check with an integrated expense tracker and real-time currency conversion.
 - **Interactive Dashboard**: Browse through your past explorations and saved itineraries.
 
@@ -21,6 +21,29 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Data Visualization**: [Recharts](https://recharts.org/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
+
+## ⚡ Performance & Optimization
+
+Vagabond AI is built with a "Bolt" performance-first mindset. Every millisecond counts.
+
+- **Parallel AI Execution**: Independent AI service calls (itinerary generation and destination imaging) are executed in parallel using `Promise.all`, reducing user wait time by up to 50%.
+- **Efficient Data Handling**: Minimalist JSON schemas and optimized prompt engineering ensure fast AI response times.
+- **Responsive Visualization**: Lightweight SVG-based charts using Recharts for instant budget analytics.
+
+## 📁 Project Structure
+
+```text
+├── components/          # Reusable UI components
+│   ├── ExpenseTracker   # Budgeting and currency conversion
+│   ├── ItineraryDisplay # Detailed trip visualization
+│   ├── Navigation       # App-wide navigation
+│   └── PlanCreator      # AI-powered trip generator
+├── services/            # Backend and AI service integrations
+│   └── geminiService    # Gemini API wrapper with error recovery
+├── App.tsx              # Main application logic and routing
+├── types.ts             # TypeScript interface definitions
+└── index.tsx            # Application entry point
+```
 
 ## 🚀 Local Development
 
