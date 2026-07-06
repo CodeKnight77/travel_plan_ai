@@ -8,11 +8,11 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
 
 ## 🌟 Features
 
-- **AI-Powered Itinerary Generation**: Bespoke travel plans tailored to your origin, destination, duration, budget, and interests.
-- **Multi-Modal Visualization**: High-quality AI-generated images of your destinations to inspire your journey.
-- **Real-Time Information**: Stay updated with current weather and upcoming major events for your destination.
-- **Smart Expense Tracking**: Keep your travel budget in check with an integrated expense tracker and real-time currency conversion.
-- **Interactive Dashboard**: Browse through your past explorations and saved itineraries.
+- 🤖 **AI-Powered Itinerary Generation**: Bespoke travel plans tailored to your origin, destination, duration, budget, and interests.
+- 🖼️ **Multi-Modal Visualization**: High-quality AI-generated images of your destinations to inspire your journey.
+- 🌐 **Real-Time Information**: Stay updated with current weather and upcoming major events for your destination.
+- 💸 **Smart Expense Tracking**: Keep your travel budget in check with an integrated expense tracker and real-time currency conversion.
+- 📊 **Interactive Dashboard**: Browse through your past explorations and saved itineraries.
 
 ## 🛠️ Tech Stack
 
@@ -22,12 +22,36 @@ Vagabond AI is a world-class travel companion that leverages Gemini's multi-moda
 - **Data Visualization**: [Recharts](https://recharts.org/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 
+## ⚡ Performance & Optimization
+
+Vagabond AI is built with a focus on speed and efficiency:
+
+- **Parallel AI Execution**: Independent AI service calls (itinerary generation and destination visualization) are executed concurrently using `Promise.all`, reducing overall latency by up to 50%.
+- **Efficient Data Handling**: Large datasets for visualizations and expense tracking are managed to ensure smooth UI performance even with complex itineraries.
+- **Smart Asset Loading**: Optimized loading states and asset management for a seamless user experience.
+
+## 📂 Project Structure
+
+```text
+├── components/          # React UI components
+│   ├── ExpenseTracker.tsx
+│   ├── ItineraryDisplay.tsx
+│   ├── Navigation.tsx
+│   └── PlanCreator.tsx
+├── services/           # Backend services and API integrations
+│   └── geminiService.ts
+├── types.ts            # TypeScript type definitions
+├── App.tsx             # Main application component
+├── index.tsx           # Entry point
+└── index.html          # HTML template
+```
+
 ## 🚀 Local Development
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (Latest LTS recommended)
-- [npm](https://www.npmjs.com/)
+1. Install [Node.js](https://nodejs.org/) (Latest LTS recommended).
+2. Ensure [npm](https://www.npmjs.com/) is installed.
 
 ### Getting Started
 
